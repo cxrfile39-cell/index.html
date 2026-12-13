@@ -141,7 +141,7 @@ span.dyn{padding:1px 6px;border-radius:4px}
 
   <div class="card" id="p_explain"></div>
   <div class="card">
-    <h2>螺旋插值 Helical Interpolation <sup class="cite">[7][8][9]</sup></h2>
+    <h2>螺旋插值 Helical Interpolation <sup class="cite">[2][7][8][9]</sup></h2>
     <div class="grid g2">
       <div class="result" style="margin:0">
         <b>英文名稱</b><br>
@@ -158,7 +158,7 @@ span.dyn{padding:1px 6px;border-radius:4px}
       <li><b>與 Pitch 的關係</b>：Pitch = 1 時資料剛好銜接；<b>Pitch &gt; 1</b> 時螺旋線之間有間隙，需靠相鄰圈的資料插值補足，速度快、劑量低，但 Z 軸解析度可能下降（切層敏感度曲線 SSP 變寬）；<b>Pitch &lt; 1</b> 時資料重疊，插值可用的資料更多，影像品質較佳，劑量較高。</li>
       <li><b>相關名詞</b>：Slice Sensitivity Profile (SSP，切層敏感度曲線)、Z-filtering、Overscanning（過度掃描）。</li>
     </ul>
-    <div class="note"><b>資料來源說明：</b>360° LI / 180° LI 的定義、Pitch 增加使 z 方向間隙與切層剖面變寬、影像品質下降，可對照 [7] Hu 1999（單層螺旋 CT 的分析；多排偵檢器的取樣方式較複雜）。螺旋 CT 的起源與插值概念見 [8][9]。「Pitch &lt; 1 時插值可用資料較多、品質較佳」一句為一般原理推論，[7] 並未分析 Pitch &lt; 1，投影片也只提到重疊與劑量較高。Flash 模式的雙源補洞等機型細節因廠牌而異，未列入。</div>
+    <div class="note"><b>資料來源說明：</b>360° LI / 180° LI 的定義、Pitch 增加使 z 方向間隙與切層剖面變寬、影像品質下降，可對照 [7] Hu 1999（單層螺旋 CT 的分析；多排偵檢器的取樣方式較複雜）。螺旋 CT 的起源見 [8]；[9] 的摘要明確寫到以相鄰掃描間的插值重建任意檢查台位置，且切層敏感度曲線變寬。[2] 說明在 retrospective gating 的螺旋掃描中，Pitch 對該心率過高時，掃描儀會以上、下方資料插值補間隙（interpolation artifact）；Pitch 過低則出現重複（duplication artifact）。「Pitch &lt; 1 時插值可用資料較多、品質較佳」一句為一般原理推論，[7] 並未分析 Pitch &lt; 1，投影片也只提到重疊與劑量較高。Flash 模式的雙源補洞等機型細節因廠牌而異，未列入。</div>
   </div>
 
   <div class="card"><h2>公式與計算過程 <sup class="cite">[1]</sup></h2><div id="p_calc"></div></div>
@@ -383,7 +383,7 @@ span.dyn{padding:1px 6px;border-radius:4px}
   <h2>參考文獻 References</h2>
   <ol>
     <li id="ref1">[1] Gerber TC, Kuzo RS, Morin RL. Techniques and parameters for estimating radiation exposure and dose in cardiac computed tomography. <i>Int J Cardiovasc Imaging</i>. 2005 Feb;21(1):165-76. doi:
-      <a href="https://doi.org/10.1007/s10554-004-5338-8" target="_blank" rel="noopener">10.1007/s10554-004-5338-8</a>.
+      <a href="https://doi.org/10.1007/s10554-004-5338-6" target="_blank" rel="noopener">10.1007/s10554-004-5338-6</a>.
       PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/15915949/" target="_blank" rel="noopener">15915949</a>.
       <br><span style="color:var(--muted)">用於：Pitch 定義與示意（Pitch 1 / 2 / 0.5）、輻射劑量概念。</span></li>
     <li id="ref2">[2] Jokerst CE, Rajiah PS. Practical Tips and Tricks for Salvaging ECG-gated Cardiac CT from Motion Artifacts. <i>Radiographics</i>. 2025 Dec;45(12):e240247. doi:
@@ -401,19 +401,24 @@ span.dyn{padding:1px 6px;border-radius:4px}
       <br><span style="color:var(--muted)">用於：ECG-gating CCTA 分類樹（Prospective：Sequential/Axial、High-pitch Flash；Retrospective：Spiral）、ECG 條帶影像編號，以及 Table movement、Data acquisition、ECG gating、劑量與 Best use case 的比較。此為投影片整理，非單一文獻。</span></li>
     <li id="ref6">[6] Seifarth H, Wienbeck S, Püsken M, Juergens KU, Maintz D, Vahlhaus C, Heindel W, Fischbach R. Optimal systolic and diastolic reconstruction windows for coronary CT angiography using dual-source CT. <i>AJR Am J Roentgenol</i>. 2007 Dec;189(6):1317-23. doi:
       <a href="https://doi.org/10.2214/AJR.07.2711" target="_blank" rel="noopener">10.2214/AJR.07.2711</a>；
-      <a href="https://ajronline.org/doi/10.2214/AJR.07.2711" target="_blank" rel="noopener">AJR 線上版</a>。
-      <br><span style="color:var(--muted)">用於：Table 2，不同心率（50–60、60–70、70–80、&gt;80 bpm）下最佳收縮期 / 舒張期重建視窗起點（median %）。</span></li>
+      <a href="https://ajronline.org/doi/10.2214/AJR.07.2711" target="_blank" rel="noopener">AJR 線上版</a>；PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/18029865/" target="_blank" rel="noopener">18029865</a>。
+      <br><span style="color:var(--muted)">用於：Table 2，不同心率（50–60、60–70、70–80、&gt;80 bpm）下最佳收縮期 / 舒張期重建視窗起點（median %）。摘要：收縮期最佳視窗中位數為 RCA 35%、LAD 30%、LCX 35%，舒張期 75%；HR &gt; 80 bpm 時收縮期重建常優於舒張期。已於 PubMed 核對書目與摘要。</span></li>
     <li id="ref7">[7] Hu H. Multi-slice helical CT: scan and reconstruction. <i>Med Phys</i>. 1999 Jan;26(1):5-18. doi:
       <a href="https://doi.org/10.1118/1.598470" target="_blank" rel="noopener">10.1118/1.598470</a>。
-      <br><span style="color:var(--muted)">用於：螺旋插值（360° LI、180° LI）、Pitch 增加時 z 方向取樣間隙變大、切層剖面（slice profile）變寬、影像品質下降。刊名、卷期與作者由網路上取得的文件確認；DOI 為我依記憶補上，請點連結核對。</span></li>
-    <li id="ref8">[8] Crawford CR, King KF. Computed tomography scanning with simultaneous patient translation. <i>Med Phys</i>. 1990;17(6):967-982.
-      <br><span style="color:var(--muted)">用於：螺旋（helical）CT 以檢查台連續移動掃描、並以插值估算各 z 位置資料的早期原理論文。</span></li>
-    <li id="ref9">[9] Kalender WA, Seissler W, Klotz E, Vock P. Spiral volumetric CT with single-breath-hold technique, continuous transport, and continuous scanner rotation. <i>Radiology</i>. 1990;176(1):181-183.
-      <br><span style="color:var(--muted)">用於：螺旋 CT 的早期臨床原理論文。</span></li>
+      PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/9949393/" target="_blank" rel="noopener">9949393</a>。
+      <br><span style="color:var(--muted)">用於：螺旋插值演算法（helical interpolation）與 z-filtering 的概念。依摘要，單層螺旋 CT 的切層剖面與偽影隨 Pitch 增加而逐步惡化；多排偵檢器則在特定的「偏好 Pitch」出現表現的高低起伏。已於 PubMed 核對書目與摘要。</span></li>
+    <li id="ref8">[8] Crawford CR, King KF. Computed tomography scanning with simultaneous patient translation. <i>Med Phys</i>. 1990 Nov-Dec;17(6):967-982. doi:
+      <a href="https://doi.org/10.1118/1.596464" target="_blank" rel="noopener">10.1118/1.596464</a>。
+      PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/2280740/" target="_blank" rel="noopener">2280740</a>。
+      <br><span style="color:var(--muted)">用於：螺旋（helical）CT 的早期方法論文。檢查台在資料擷取期間持續移動，會產生結構性偽影，文中以加權方式（projection weighting）處理。已於 PubMed 核對書目。</span></li>
+    <li id="ref9">[9] Kalender WA, Seissler W, Klotz E, Vock P. Spiral volumetric CT with single-breath-hold technique, continuous transport, and continuous scanner rotation. <i>Radiology</i>. 1990 Jul;176(1):181-183. doi:
+      <a href="https://doi.org/10.1148/radiology.176.1.2353088" target="_blank" rel="noopener">10.1148/radiology.176.1.2353088</a>。
+      PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/2353088/" target="_blank" rel="noopener">2353088</a>。
+      <br><span style="color:var(--muted)">用於：螺旋 CT 的早期臨床論文。摘要提到以「相鄰掃描之間插值」重建任意檢查台位置的影像，且切層敏感度曲線（section sensitivity profile）變寬（10 mm 切層、10 mm/s 時約為標稱值的 1.3 倍）。已於 PubMed 核對書目與摘要。</span></li>
     <li id="ref10">[10] Postema PG, Wilde AAM. The measurement of the QT interval. <i>Curr Cardiol Rev</i>. 2014;10(3):287-294. doi:
       <a href="https://doi.org/10.2174/1573403X10666140514103612" target="_blank" rel="noopener">10.2174/1573403X10666140514103612</a>；
-      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4040880" target="_blank" rel="noopener">PMC4040880</a>。
-      <br><span style="color:var(--muted)">用於：QT 間距測量與心率校正（QTc）。書目由搜尋結果取得，因網站擋掉自動存取，我未能讀取內文，頁面中對 QT 與心率關係的敘述請以原文為準。</span></li>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4040880" target="_blank" rel="noopener">PMC4040880</a>；PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/24827793/" target="_blank" rel="noopener">24827793</a>。
+      <br><span style="color:var(--muted)">用於：QT 間距測量與心率校正（QTc）。已於 PubMed 核對書目與摘要（摘要提到 QT 需依心率校正、U 波與不同校正公式是測量上的問題）；內文細節請以原文為準。</span></li>
     <li id="ref11">[11] Bazett HC. An analysis of the time-relations of electrocardiograms. <i>Heart</i>. 1920;7:353-370.
       <br><span style="color:var(--muted)">用於：Bazett 公式 QTc = QT ÷ √RR(秒)，本 App 的 QT 示意模型即以此公式反推。</span></li>
     <li id="ref12">[12] ECG Book. U Wave（ECGbook.com，Cardiology 區，2024-07-30）。
