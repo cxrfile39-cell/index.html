@@ -1,0 +1,17 @@
+{
+  "name": "心臟 CT 互動學習",
+  "short_name": "心臟CT",
+  "description": "Pitch、Z 軸覆蓋範圍、ECG gating、重建視窗與 EKG 心率變化的互動學習工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1f5fbf",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

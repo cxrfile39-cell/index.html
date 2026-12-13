@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="心臟CT">
 <title>心臟 CT 互動學習：Pitch · 規格 · ECG Gating</title>
 <style>
 :root{
@@ -84,6 +90,8 @@ sup.cite{font-size:.65em;color:var(--brand);margin-left:2px}
 .tn.leaf.sel{outline:3px solid var(--ink);outline-offset:1px}
 .arr{color:var(--muted)}
 .tbl-note{font-size:.8rem;color:var(--bad);margin-top:6px}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+[hidden]{display:none!important}
 .dyn{background:var(--dyn);color:var(--ink)}
 span.dyn{padding:1px 6px;border-radius:4px}
 .pin{z-index:20}
@@ -94,9 +102,18 @@ span.dyn{padding:1px 6px;border-radius:4px}
 </head>
 <body>
 <header>
-  <h1>心臟 CT 互動學習</h1>
+  <div class="hrow"><h1>心臟 CT 互動學習</h1><button class="pill" id="a2hs" type="button" hidden>＋ 加到主畫面</button></div>
   <p>Pitch · Z-axis Coverage · 掃描規格 · ECG Gating · CCTA 掃描模式</p>
   <p style="margin:8px 0 0;color:#d33a3a;font-weight:700">⚠ 本頁為教學輔助工具，數值為簡化模型；臨床掃描協定請以院內規範與製造商手冊為準。</p>
+  <div class="card" id="a2hs_panel" hidden style="margin-top:10px">
+    <div class="row" style="justify-content:space-between"><b>加到主畫面 Add to Home Screen</b><button class="pill" id="a2hs_close" type="button">關閉</button></div>
+    <ul style="margin:8px 0 0;padding-left:20px;font-size:.9rem">
+      <li><b>iPhone / iPad（Safari）</b>：點下方「分享」圖示 → 往下找「加入主畫面」→ 新增。</li>
+      <li><b>Android（Chrome）</b>：點右上角「⋮」→「加到主畫面」或「安裝應用程式」。</li>
+      <li><b>電腦（Chrome / Edge）</b>：點網址列右側的「安裝」圖示，或選單中的「安裝…」。</li>
+    </ul>
+    <div class="note">需用網址（https）開啟才能加入；直接開啟本機的 HTML 檔時，瀏覽器不提供此功能。加入後會以獨立視窗開啟，也可離線使用。</div>
+  </div>
 </header>
 <nav id="tabs">
   <button data-t="t1" class="active">① Pitch 視覺化</button>
@@ -943,6 +960,25 @@ function renderTree(){
 }
 ['q_hr','q_rh','q_pu'].forEach(id=>$(id).addEventListener('change',recommend));
 renderModes(); renderTable(); renderTree(); recommend();
+
+/* ---------- Add to Home Screen ---------- */
+(function(){
+  var btn=$('a2hs'), panel=$('a2hs_panel'), dp=null;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
+  if(!standalone){
+    btn.hidden=false;
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+    window.addEventListener('appinstalled',function(){btn.hidden=true;panel.hidden=true;});
+    btn.addEventListener('click',function(){
+      if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}
+      else{panel.hidden=!panel.hidden;}
+    });
+    $('a2hs_close').addEventListener('click',function(){panel.hidden=true;});
+  }
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  }
+})();
 </script>
 </body>
 </html>
