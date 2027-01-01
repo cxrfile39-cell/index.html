@@ -98,6 +98,11 @@ span.dyn{padding:1px 6px;border-radius:4px}
 .pin.pinned{position:sticky;top:env(safe-area-inset-top,0px);box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .pin .ecgbox svg{max-height:30vh}
 @media (max-height:620px){.pin.pinned{position:static;box-shadow:none}}
+#back{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 18px 6px 12px;border:1px solid var(--line);border-radius:23px;background:var(--card);color:var(--brand);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.2)}
+#back[hidden]{display:none}
+#back span{font-size:26px;line-height:1;margin-top:-4px}
+body.from{padding-bottom:64px}
+@media print{#back{display:none}}
 </style>
 </head>
 <body>
@@ -459,6 +464,7 @@ span.dyn{padding:1px 6px;border-radius:4px}
 function step(t,f,s,r){return `<div class="step"><div><b>${t}</b></div><div class="f">${f}</div><div class="s">${s}</div><div class="r">= ${r}</div></div>`;}
 </script>
 
+<button type="button" id="back" hidden><span aria-hidden="true">‹</span><b></b></button>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = (x,d=1) => Number(x).toFixed(d).replace(/\.0+$/,'');
@@ -960,6 +966,17 @@ function renderTree(){
 }
 ['q_hr','q_rh','q_pu'].forEach(id=>$(id).addEventListener('change',recommend));
 renderModes(); renderTable(); renderTree(); recommend();
+
+/* ---------- 返回鍵：從同帳號的其他網站同一分頁連過來時才出現 ---------- */
+(function(){
+  try{
+    var u=new URL(document.referrer), b=$('back');
+    if(history.length<2||u.origin!==location.origin||u.pathname.split('/')[1]===location.pathname.split('/')[1]) return;
+    b.lastChild.textContent=u.pathname.indexOf('/handbook/')>=0?'回重點筆記':u.pathname.split('/')[1]==='heart-lung-board'?'回心肺面板':'回上一個網站';
+    b.hidden=false; document.body.classList.add('from');
+    b.addEventListener('click',function(){history.back();});
+  }catch(e){}
+})();
 
 /* ---------- Add to Home Screen ---------- */
 (function(){

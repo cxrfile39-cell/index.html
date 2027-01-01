@@ -1,5 +1,5 @@
 /* 簡單的離線快取：網路優先，離線時使用快取。改版時調整 CACHE 名稱即可。 */
-var CACHE = 'ct-app-v1';
+var CACHE = 'ct-app-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
